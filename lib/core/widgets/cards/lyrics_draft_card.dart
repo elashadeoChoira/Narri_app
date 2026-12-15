@@ -63,8 +63,11 @@ class _LyricsDraftCardState extends State<LyricsDraftCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
             children: [
               const NaariEyebrow(
                 'Draft 1 · tap to edit',
@@ -72,6 +75,8 @@ class _LyricsDraftCardState extends State<LyricsDraftCard> {
               ),
               Text(
                 '${widget.mood} · English · 2 verses',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: NaariTypography.mono(),
               ),
             ],
