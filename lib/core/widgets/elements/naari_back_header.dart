@@ -26,8 +26,9 @@ class NaariBackHeader extends StatelessWidget {
     final backColor = dark ? NaariColors.creamText : NaariColors.ink2;
     final minColor = dark ? NaariColors.creamText : NaariColors.blue;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         GestureDetector(
           behavior: HitTestBehavior.opaque,

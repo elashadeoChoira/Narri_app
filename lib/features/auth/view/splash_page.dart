@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,6 +40,8 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.sizeOf(context).height;
+
     return NaariPageScaffold(
       safeTop: false,
       child: GestureDetector(
@@ -61,7 +64,7 @@ class _SplashPageState extends State<SplashPage> {
             children: [
               Container(
                 width: double.infinity,
-                height: 400,
+                height: math.min(400, screenHeight * 0.52),
                 color: NaariColors.crimson,
                 padding: const EdgeInsets.all(24),
                 child: Column(

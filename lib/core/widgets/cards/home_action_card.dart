@@ -27,7 +27,7 @@ class HomeHeroActionCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 168),
+        constraints: const BoxConstraints(minHeight: 180),
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
           color: NaariColors.crimson,
@@ -94,8 +94,8 @@ class HomeSecondaryActionCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 100),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+        constraints: const BoxConstraints(minHeight: 104),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 22),
         decoration: BoxDecoration(
           color: NaariColors.paper,
           borderRadius: NaariRadii.cardRadius,

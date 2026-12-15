@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -109,51 +110,7 @@ class ScalePage extends StatelessWidget {
                     color: NaariColors.ink3,
                   ),
                   const SizedBox(height: 10),
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: NaariSeedData.roots.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 6,
-                          mainAxisSpacing: 8,
-                          crossAxisSpacing: 8,
-                          mainAxisExtent: 40,
-                        ),
-                    itemBuilder: (context, index) {
-                      final r = NaariSeedData.roots[index];
-                      final selected = projState.root == r;
-                      return GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => context.read<ProjectBloc>().add(
-                          ProjectScaleRootSelected(r),
-                        ),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: selected
-                                ? NaariColors.blue
-                                : NaariColors.paper,
-                            borderRadius: NaariRadii.fieldRadius,
-                            border: Border.all(
-                              color: selected
-                                  ? Colors.transparent
-                                  : NaariColors.line2,
-                              width: selected ? 2 : 1,
-                            ),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            r,
-                            style: NaariTypography.uiLabel(
-                              color: selected
-                                  ? NaariColors.creamText
-                                  : NaariColors.ink1,
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                  _buildRootChoices(context, projState),
                   const SizedBox(height: 8),
                   Row(
                     children: [
@@ -230,10 +187,12 @@ class ScalePage extends StatelessWidget {
                       if (projState.modelChosen) {
                         _startBuild(context);
                       } else {
-                        unawaited(AiModelBottomSheet.show(
-                          context,
-                          onConfirmBuild: () => _startBuild(context),
-                        ));
+                        unawaited(
+                          AiModelBottomSheet.show(
+                            context,
+                            onConfirmBuild: () => _startBuild(context),
+                          ),
+                        );
                       }
                     },
                   ),
@@ -273,6 +232,68 @@ class ScalePage extends StatelessWidget {
             style: NaariTypography.uiLabel(
               color: selected ? NaariColors.creamText : NaariColors.ink1,
             ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRootChoices(BuildContext context, ProjectState projectState) {
+    const roots = NaariSeedData.roots;
+    const columnCount = 6;
+
+    return Column(
+      children: List<Widget>.generate(
+        (roots.length + columnCount - 1) ~/ columnCount,
+        (rowIndex) {
+          final isLastRow = rowIndex == (roots.length - 1) ~/ columnCount;
+          return Padding(
+            padding: EdgeInsets.only(bottom: isLastRow ? 0 : 8),
+            child: Row(
+              children: List<Widget>.generate(columnCount, (columnIndex) {
+                final index = rowIndex * columnCount + columnIndex;
+                return Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      right: columnIndex == columnCount - 1 ? 0 : 8,
+                    ),
+                    child: index >= roots.length
+                        ? const SizedBox.shrink()
+                        : _rootChoice(
+                            context,
+                            roots[index],
+                            projectState.root == roots[index],
+                          ),
+                  ),
+                );
+              }),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _rootChoice(BuildContext context, String root, bool selected) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () =>
+          context.read<ProjectBloc>().add(ProjectScaleRootSelected(root)),
+      child: Container(
+        height: 40,
+        decoration: BoxDecoration(
+          color: selected ? NaariColors.blue : NaariColors.paper,
+          borderRadius: NaariRadii.fieldRadius,
+          border: Border.all(
+            color: selected ? Colors.transparent : NaariColors.line2,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          root,
+          style: NaariTypography.uiLabel(
+            color: selected ? NaariColors.creamText : NaariColors.ink1,
           ),
         ),
       ),

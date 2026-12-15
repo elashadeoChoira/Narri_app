@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -43,26 +44,21 @@ class LanguagePage extends StatelessWidget {
                 style: NaariTypography.body(),
               ),
               const SizedBox(height: 20),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: languages.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  mainAxisExtent: 68,
-                ),
-                itemBuilder: (context, index) {
-                  final lang = languages[index];
-                  return LanguageOptionCard(
-                    option: lang,
-                    selected: state.language == lang.name,
-                    onTap: () => context.read<AuthBloc>().add(
-                      AuthLanguageSelected(lang.name),
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: languages.map((lang) {
+                  return SizedBox(
+                    width: 128,
+                    child: LanguageOptionCard(
+                      option: lang,
+                      selected: state.language == lang.name,
+                      onTap: () => context.read<AuthBloc>().add(
+                        AuthLanguageSelected(lang.name),
+                      ),
                     ),
                   );
-                },
+                }).toList(),
               ),
               const Spacer(),
               NaariButton(

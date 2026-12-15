@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -54,6 +55,7 @@ class RecordPage extends StatelessWidget {
 
               final lyricLines = projState.lyricLines;
               final promptIdx = recState.teleprompterIndex(lyricLines.length);
+              final compactHeader = MediaQuery.sizeOf(context).width < 480;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -72,13 +74,15 @@ class RecordPage extends StatelessWidget {
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            'New recording',
-                            style: NaariTypography.uiLabel(
-                              color: NaariColors.creamText,
+                          if (!compactHeader) ...[
+                            Text(
+                              'New recording',
+                              style: NaariTypography.uiLabel(
+                                color: NaariColors.creamText,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 8),
+                            const SizedBox(width: 8),
+                          ],
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: () {
@@ -119,16 +123,18 @@ class RecordPage extends StatelessWidget {
                                         ? NaariColors.crimsonTint
                                         : NaariColors.creamText,
                                   ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    'Lyrics',
-                                    style: NaariTypography.uiLabel(
-                                      size: 13,
-                                      color: projState.lyricsPanelOpen
-                                          ? NaariColors.crimsonTint
-                                          : NaariColors.creamText,
+                                  if (!compactHeader) ...[
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      'Lyrics',
+                                      style: NaariTypography.uiLabel(
+                                        size: 13,
+                                        color: projState.lyricsPanelOpen
+                                            ? NaariColors.crimsonTint
+                                            : NaariColors.creamText,
+                                      ),
                                     ),
-                                  ),
+                                  ],
                                 ],
                               ),
                             ),

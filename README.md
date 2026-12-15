@@ -33,6 +33,10 @@ $ flutter run --flavor production --target lib/main_production.dart
 
 _\*My New App works on iOS, Android, Web, macOS, Linux, and Windows._
 
+Page content adapts to the available viewport, with centered width limits on
+larger screens and scrolling when content needs more space. Pages with their own
+scrollable layouts, such as recording and chat, retain their dedicated behavior.
+
 ---
 
 ## Running Tests 🧪

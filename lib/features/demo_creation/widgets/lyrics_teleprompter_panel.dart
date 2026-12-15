@@ -36,10 +36,14 @@ class LyricsTeleprompterPanel extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             color: NaariColors.ink1,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 4,
               children: [
                 Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
                       width: 8,
@@ -59,6 +63,7 @@ class LyricsTeleprompterPanel extends StatelessWidget {
                   ],
                 ),
                 Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     if (counter.isNotEmpty) ...[
                       Text(
@@ -156,6 +161,8 @@ class LyricsTeleprompterPanel extends StatelessWidget {
                       children: [
                         Text(
                           'No words yet. Sing what you have — or draft lyrics and they scroll here while you record.',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                           style: NaariTypography.body(
                             color: NaariColors.mutedOnDark1,
                           ),
@@ -165,6 +172,7 @@ class LyricsTeleprompterPanel extends StatelessWidget {
                           behavior: HitTestBehavior.opaque,
                           onTap: onEditLyrics,
                           child: Container(
+                            width: double.infinity,
                             height: 40,
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             decoration: BoxDecoration(
@@ -175,13 +183,16 @@ class LyricsTeleprompterPanel extends StatelessWidget {
                               ),
                             ),
                             child: Row(
-                              mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(
-                                  'Need help with lyrics?',
-                                  style: NaariTypography.uiLabel(
-                                    size: 14,
-                                    color: NaariColors.crimsonTint,
+                                Flexible(
+                                  child: Text(
+                                    'Need help with lyrics?',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: NaariTypography.uiLabel(
+                                      size: 14,
+                                      color: NaariColors.crimsonTint,
+                                    ),
                                   ),
                                 ),
                               ],

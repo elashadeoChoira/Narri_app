@@ -104,11 +104,15 @@ class ProducerCard extends StatelessWidget {
                       color: NaariColors.creamText,
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      isSentToThis ? 'Open thread' : 'Send my demo',
-                      style: NaariTypography.uiLabel(
-                        size: 16,
-                        color: NaariColors.creamText,
+                    Flexible(
+                      child: Text(
+                        isSentToThis ? 'Open thread' : 'Send my demo',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: NaariTypography.uiLabel(
+                          size: 16,
+                          color: NaariColors.creamText,
+                        ),
                       ),
                     ),
                   ],

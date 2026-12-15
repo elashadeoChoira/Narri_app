@@ -28,6 +28,7 @@ class StudiosPage extends StatelessWidget {
 
     return NaariPageScaffold(
       padding: const EdgeInsets.fromLTRB(24, 12, 24, 18),
+      scrollContent: false,
       child: BlocBuilder<BookingBloc, BookingState>(
         builder: (context, state) {
           return BlocBuilder<AuthBloc, AuthState>(
@@ -51,28 +52,34 @@ class StudiosPage extends StatelessWidget {
                     'Your producer joins remotely. naari covers the room.',
                     style: NaariTypography.body(),
                   ),
-                  const SizedBox(height: 12),
-                  StudioMapCard(
-                    studios: studios,
-                    selectedStudioId: state.studioId,
-                    onStudioTap: (studio) => context.read<BookingBloc>().add(
-                      BookingStudioSelected(studio.id),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  ...studios.map(
-                    (s) => Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: StudioCard(
-                        studio: s,
-                        selected: state.studioId == s.id,
-                        onTap: () => context.read<BookingBloc>().add(
-                          BookingStudioSelected(s.id),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      children: [
+                        StudioMapCard(
+                          studios: studios,
+                          selectedStudioId: state.studioId,
+                          onStudioTap: (studio) => context
+                              .read<BookingBloc>()
+                              .add(BookingStudioSelected(studio.id)),
                         ),
-                      ),
+                        const SizedBox(height: 12),
+                        ...studios.map(
+                          (s) => Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: StudioCard(
+                              studio: s,
+                              selected: state.studioId == s.id,
+                              onTap: () => context.read<BookingBloc>().add(
+                                BookingStudioSelected(s.id),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const Spacer(),
                   NaariButton(
                     label: 'Book your recording',
                     fullWidth: true,

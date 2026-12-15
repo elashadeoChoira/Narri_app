@@ -42,16 +42,18 @@ class BuildDemoPage extends StatelessWidget {
               final sourceLabel = recState.recStatus == RecordingStatus.done
                   ? 'in-app recording'
                   : 'uploaded file';
+              final compactHeader = MediaQuery.sizeOf(context).width < 480;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const NaariEyebrow(
-                        'Building your demo',
-                        color: NaariColors.crimsonTint,
+                      const Expanded(
+                        child: NaariEyebrow(
+                          'Building your demo',
+                          color: NaariColors.crimsonTint,
+                        ),
                       ),
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
@@ -73,14 +75,16 @@ class BuildDemoPage extends StatelessWidget {
                                 size: 18,
                                 color: NaariColors.creamText,
                               ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Keep working',
-                                style: NaariTypography.uiLabel(
-                                  size: 13,
-                                  color: NaariColors.creamText,
+                              if (!compactHeader) ...[
+                                const SizedBox(width: 6),
+                                Text(
+                                  'Keep working',
+                                  style: NaariTypography.uiLabel(
+                                    size: 13,
+                                    color: NaariColors.creamText,
+                                  ),
                                 ),
-                              ),
+                              ],
                             ],
                           ),
                         ),

@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -24,6 +25,7 @@ class IntroPage extends StatelessWidget {
     final slides = Get.find<AuthRepository>().getIntroSlides();
 
     return NaariPageScaffold(
+      scrollContent: false,
       child: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
           final slide = slides[state.introIndex.clamp(0, slides.length - 1)];
@@ -63,29 +65,37 @@ class IntroPage extends StatelessWidget {
                   child: AnimatedSwitcher(
                     duration: NaariMotion.sheet,
                     switchInCurve: NaariMotion.ease,
-                    child: Column(
+                    child: SingleChildScrollView(
                       key: ValueKey<int>(slide.index),
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          height: 296,
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: slide.bgColor,
-                            borderRadius: NaariRadii.cardRadius,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            height: 296,
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: slide.bgColor,
+                              borderRadius: NaariRadii.cardRadius,
+                            ),
+                            child: NaariIntroIllustration(
+                              slideIndex: slide.index,
+                            ),
                           ),
-                          child: NaariIntroIllustration(
-                            slideIndex: slide.index,
+                          const SizedBox(height: 20),
+                          NaariEyebrow(
+                            slide.eyebrow,
+                            color: slide.eyebrowColor,
                           ),
-                        ),
-                        const SizedBox(height: 20),
-                        NaariEyebrow(slide.eyebrow, color: slide.eyebrowColor),
-                        const SizedBox(height: 14),
-                        Text(slide.title, style: NaariTypography.display()),
-                        const SizedBox(height: 14),
-                        Text(slide.body, style: NaariTypography.body(size: 16)),
-                      ],
+                          const SizedBox(height: 14),
+                          Text(slide.title, style: NaariTypography.display()),
+                          const SizedBox(height: 14),
+                          Text(
+                            slide.body,
+                            style: NaariTypography.body(size: 16),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

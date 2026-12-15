@@ -30,6 +30,7 @@ class ProducersPage extends StatelessWidget {
 
     return NaariPageScaffold(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+      scrollContent: false,
       child: BlocBuilder<ProducerChatBloc, ProducerChatState>(
         builder: (context, chatState) {
           return BlocBuilder<ProjectBloc, ProjectState>(
@@ -52,11 +53,13 @@ class ProducersPage extends StatelessWidget {
                         'Producers who fit your voice',
                         style: NaariTypography.display(size: 32),
                       ),
-                      const SizedBox(height: 10),
-                      Row(
+                      const SizedBox(height: 8),
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        runSpacing: 8,
                         children: [
                           const NaariEyebrow('Sort', color: NaariColors.ink3),
-                          const SizedBox(width: 8),
                           NaariPillChip(
                             label: 'Match',
                             selected:
@@ -65,7 +68,6 @@ class ProducersPage extends StatelessWidget {
                               const ProducerSortChanged(ProducerSortMode.match),
                             ),
                           ),
-                          const SizedBox(width: 8),
                           NaariPillChip(
                             label: 'Nearest',
                             selected:
@@ -74,7 +76,6 @@ class ProducersPage extends StatelessWidget {
                               const ProducerSortChanged(ProducerSortMode.near),
                             ),
                           ),
-                          const SizedBox(width: 8),
                           NaariPillChip(
                             label: 'Region',
                             selected:
@@ -87,37 +88,43 @@ class ProducersPage extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 10),
-                      ...producers.map((p) {
-                        final isSentToThis = chatState.producerId == p.id;
-                        final isSentToOther =
-                            chatState.producerId != null && !isSentToThis;
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: ProducerCard(
-                            producer: p,
-                            isSentToThis: isSentToThis,
-                            isSentToOther: isSentToOther,
-                            showRegionInDistance:
-                                chatState.sortMode == ProducerSortMode.region,
-                            onAction: () {
-                              if (!isSentToThis) {
-                                context.read<ProducerChatBloc>().add(
-                                  ProducerDemoSent(
-                                    producerId: p.id,
-                                    singerFirstName: authState.firstName,
-                                    scaleName: projState.scaleName,
-                                  ),
-                                );
-                                context.read<ProjectBloc>().add(
-                                  const ProjectStageUpdated(3),
-                                );
-                              }
-                              unawaited(Get.toNamed<void>(AppRoutes.chat));
-                            },
-                          ),
-                        );
-                      }),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: ListView(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          children: producers.map((p) {
+                            final isSentToThis = chatState.producerId == p.id;
+                            final isSentToOther =
+                                chatState.producerId != null && !isSentToThis;
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: ProducerCard(
+                                producer: p,
+                                isSentToThis: isSentToThis,
+                                isSentToOther: isSentToOther,
+                                showRegionInDistance:
+                                    chatState.sortMode ==
+                                    ProducerSortMode.region,
+                                onAction: () {
+                                  if (!isSentToThis) {
+                                    context.read<ProducerChatBloc>().add(
+                                      ProducerDemoSent(
+                                        producerId: p.id,
+                                        singerFirstName: authState.firstName,
+                                        scaleName: projState.scaleName,
+                                      ),
+                                    );
+                                    context.read<ProjectBloc>().add(
+                                      const ProjectStageUpdated(3),
+                                    );
+                                  }
+                                  unawaited(Get.toNamed<void>(AppRoutes.chat));
+                                },
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ),
                     ],
                   );
                 },

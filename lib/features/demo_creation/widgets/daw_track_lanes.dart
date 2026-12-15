@@ -201,6 +201,8 @@ class DawTrackLanes extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: NaariTypography.uiLabel(
               size: 13,
               color: NaariColors.creamText,
@@ -210,6 +212,8 @@ class DawTrackLanes extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               subLabel,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: NaariTypography.mono(
                 size: 10,
                 color: NaariColors.mutedOnDark1,

@@ -37,6 +37,7 @@ class PlaybackPage extends StatelessWidget {
                   : 'your first demo';
               final meta =
                   '${projState.scaleName} · ${projState.bpm} BPM · 2:48 · ${projState.selectedModel.name}';
+              final compactHeader = MediaQuery.sizeOf(context).width < 480;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -53,13 +54,14 @@ class PlaybackPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            NaariEyebrow(
-                              eyebrow,
-                              size: 13,
-                              color: NaariColors.creamText,
-                              letterSpacingEm: 0.26,
+                            Expanded(
+                              child: NaariEyebrow(
+                                eyebrow,
+                                size: 13,
+                                color: NaariColors.creamText,
+                                letterSpacingEm: 0.26,
+                              ),
                             ),
                             GestureDetector(
                               behavior: HitTestBehavior.opaque,
@@ -81,14 +83,16 @@ class PlaybackPage extends StatelessWidget {
                                     size: 18,
                                     color: NaariColors.creamText,
                                   ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    'Minimize',
-                                    style: NaariTypography.uiLabel(
-                                      size: 13,
-                                      color: NaariColors.creamText,
+                                  if (!compactHeader) ...[
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      'Minimize',
+                                      style: NaariTypography.uiLabel(
+                                        size: 13,
+                                        color: NaariColors.creamText,
+                                      ),
                                     ),
-                                  ),
+                                  ],
                                 ],
                               ),
                             ),

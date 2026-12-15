@@ -74,11 +74,13 @@ class OtpPage extends StatelessWidget {
                     color: NaariColors.ink3,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    'Demo code: 482913',
-                    style: NaariTypography.body(
-                      size: 13,
-                      color: NaariColors.ink3,
+                  Expanded(
+                    child: Text(
+                      'Demo code: 482913',
+                      style: NaariTypography.body(
+                        size: 13,
+                        color: NaariColors.ink3,
+                      ),
                     ),
                   ),
                 ],
@@ -93,11 +95,13 @@ class OtpPage extends StatelessWidget {
                       color: NaariColors.crimson,
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      "That code didn't match. Try 482913.",
-                      style: NaariTypography.body(
-                        size: 14,
-                        color: NaariColors.crimson,
+                    Expanded(
+                      child: Text(
+                        "That code didn't match. Try 482913.",
+                        style: NaariTypography.body(
+                          size: 14,
+                          color: NaariColors.crimson,
+                        ),
                       ),
                     ),
                   ],

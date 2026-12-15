@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -27,6 +28,7 @@ class ProjectsListPage extends StatelessWidget {
 
     return NaariPageScaffold(
       padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
+      scrollContent: false,
       child: BlocBuilder<ProjectBloc, ProjectState>(
         builder: (context, projectState) {
           return BlocBuilder<BookingBloc, BookingState>(
@@ -58,22 +60,30 @@ class ProjectsListPage extends StatelessWidget {
                     'Tap one to see where it is.',
                     style: NaariTypography.body(),
                   ),
-                  const SizedBox(height: 16),
-                  ...allProjects.map(
-                    (p) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: ProjectListCard(
-                        project: p,
-                        onTap: () {
-                          context.read<ProjectBloc>().add(
-                            ProjectSelected(p.id),
-                          );
-                          unawaited(Get.toNamed<void>(AppRoutes.project));
-                        },
-                      ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.only(top: 4, bottom: 12),
+                      children: allProjects
+                          .map(
+                            (p) => Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: ProjectListCard(
+                                project: p,
+                                onTap: () {
+                                  context.read<ProjectBloc>().add(
+                                    ProjectSelected(p.id),
+                                  );
+                                  unawaited(
+                                    Get.toNamed<void>(AppRoutes.project),
+                                  );
+                                },
+                              ),
+                            ),
+                          )
+                          .toList(),
                     ),
                   ),
-                  const Spacer(),
                   NaariButton(
                     label: 'New project',
                     fullWidth: true,

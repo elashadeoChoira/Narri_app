@@ -43,8 +43,11 @@ class BookingCostCard extends StatelessWidget {
             decoration: const BoxDecoration(
               border: Border(top: BorderSide(color: NaariColors.line2)),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 4,
               children: [
                 Text('You pay', style: NaariTypography.cardTitle(size: 16)),
                 Text(

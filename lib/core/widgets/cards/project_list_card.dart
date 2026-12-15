@@ -17,47 +17,73 @@ class ProjectListCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final stageInfo = NaariSeedData.stages[(project.stage - 1).clamp(0, 6)];
     final (badgeLabel, badgeBg, badgeFg) = _badgeForStage(project.stage);
+    final details = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(project.title, style: NaariTypography.cardTitle()),
+        const SizedBox(height: 2),
+        Text(project.meta, style: NaariTypography.mono()),
+        const SizedBox(height: 4),
+        Text(
+          '${stageInfo.label} · v${project.versions}',
+          style: NaariTypography.body(size: 13, height: 1.3),
+        ),
+      ],
+    );
+    final badge = NaariStatusBadge(
+      label: badgeLabel,
+      backgroundColor: badgeBg,
+      textColor: badgeFg,
+      fontSize: 10,
+    );
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: NaariColors.paper,
-          borderRadius: NaariRadii.cardRadius,
-          border: Border.all(color: NaariColors.line1),
-          boxShadow: NaariSpacing.cardShadow,
-        ),
-        child: Row(
-          children: [
-            NaariArtTile(title: project.title, backgroundColor: project.artBg),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(project.title, style: NaariTypography.cardTitle()),
-                  const SizedBox(height: 2),
-                  Text(project.meta, style: NaariTypography.mono()),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${stageInfo.label} · v${project.versions}',
-                    style: NaariTypography.body(size: 13, height: 1.3),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 380;
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: NaariColors.paper,
+              borderRadius: NaariRadii.cardRadius,
+              border: Border.all(color: NaariColors.line1),
+              boxShadow: NaariSpacing.cardShadow,
+            ),
+            child: compact
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          NaariArtTile(
+                            title: project.title,
+                            backgroundColor: project.artBg,
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(child: details),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Align(alignment: Alignment.centerRight, child: badge),
+                    ],
+                  )
+                : Row(
+                    children: [
+                      NaariArtTile(
+                        title: project.title,
+                        backgroundColor: project.artBg,
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(child: details),
+                      const SizedBox(width: 8),
+                      badge,
+                    ],
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            NaariStatusBadge(
-              label: badgeLabel,
-              backgroundColor: badgeBg,
-              textColor: badgeFg,
-              fontSize: 10,
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 

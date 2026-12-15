@@ -27,18 +27,17 @@ class ProductionFlowStrip extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
             children: [
-              Expanded(
-                child: NaariEyebrow(
-                  'Production · $songTitle',
-                  color: NaariColors.ink3,
-                ),
-              ),
-              const SizedBox(width: 8),
+              NaariEyebrow('Production · $songTitle', color: NaariColors.ink3),
               Text(
                 statusLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: NaariTypography.mono(color: NaariColors.blue),
               ),
             ],

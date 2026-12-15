@@ -81,13 +81,19 @@ class LcdTransportPanel extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                DateTimeFormatter.formatMmSs(recSec),
-                style: NaariTypography.mono(
-                  size: 34,
-                  weight: FontWeight.w600,
-                  color: NaariColors.creamText,
-                  height: 1,
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    DateTimeFormatter.formatMmSs(recSec),
+                    style: NaariTypography.mono(
+                      size: 34,
+                      weight: FontWeight.w600,
+                      color: NaariColors.creamText,
+                      height: 1,
+                    ),
+                  ),
                 ),
               ),
               Column(

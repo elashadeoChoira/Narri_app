@@ -111,7 +111,14 @@ class JourneyStageHeroCard extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(ctaLabel, style: NaariTypography.uiLabel(size: 17)),
+                    Flexible(
+                      child: Text(
+                        ctaLabel,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: NaariTypography.uiLabel(size: 17),
+                      ),
+                    ),
                     const SizedBox(width: 8),
                     const Icon(
                       LucideIcons.chevronRight,

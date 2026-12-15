@@ -69,7 +69,10 @@ class StudioCard extends StatelessWidget {
               style: NaariTypography.mono(),
             ),
             const SizedBox(height: 4),
-            Row(
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 4,
               children: [
                 Text(
                   rateLabel,
@@ -79,9 +82,7 @@ class StudioCard extends StatelessWidget {
                     letterSpacing: -0.02,
                   ),
                 ),
-                const SizedBox(width: 8),
                 Text('3 hrs $fullLabel', style: NaariTypography.mono()),
-                const SizedBox(width: 8),
                 Text(
                   'you pay $payLabel',
                   style: NaariTypography.mono(
