@@ -56,7 +56,8 @@ class ProjectJourneyPage extends StatelessWidget {
                   final title = viewed?.title ?? projectState.title;
                   final meta = viewed != null
                       ? '${viewed.meta} · v${viewed.versions}'
-                      : '${projectState.scaleName} · ${projectState.bpm} BPM · v${projectState.totalVersionCount}';
+                      : '${projectState.scaleName} · ${projectState.bpm} '
+                            'BPM · v${projectState.totalVersionCount}';
 
                   final cta = _ctaForStage(
                     cStage,
@@ -190,9 +191,11 @@ class ProjectJourneyPage extends StatelessWidget {
                                         isShortlisted: vShort,
                                         onStageTap: (stage) {
                                           if (stage.route == AppRoutes.chat) {
-                                            context.read<ProducerChatBloc>().add(
-                                              const ProducerChatEnsuredForJump(),
-                                            );
+                                            const event =
+                                                ProducerChatEnsuredForJump();
+                                            context
+                                                .read<ProducerChatBloc>()
+                                                .add(event);
                                           }
                                           unawaited(
                                             Get.toNamed<void>(stage.route),
@@ -211,9 +214,11 @@ class ProjectJourneyPage extends StatelessWidget {
                                         ctaLabel: cta.buttonLabel,
                                         onCtaPressed: () {
                                           if (cta.route == AppRoutes.chat) {
-                                            context.read<ProducerChatBloc>().add(
-                                              const ProducerChatEnsuredForJump(),
-                                            );
+                                            const event =
+                                                ProducerChatEnsuredForJump();
+                                            context
+                                                .read<ProducerChatBloc>()
+                                                .add(event);
                                           }
                                           unawaited(
                                             Get.toNamed<void>(cta.route),

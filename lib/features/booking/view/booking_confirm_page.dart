@@ -66,7 +66,8 @@ class BookingConfirmPage extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 14),
                                 Text(
-                                  'See you at the studio, ${authState.firstName}.',
+                                  'See you at the studio, '
+                                  '${authState.firstName}.',
                                   style: NaariTypography.display(
                                     size: 44,
                                     color: NaariColors.creamText,
@@ -94,7 +95,9 @@ class BookingConfirmPage extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 16),
                                   Text(
-                                    "We'll message you the day before. Warm up, drink water, and sing it the way you did in your demo.",
+                                    "We'll message you the day before. "
+                                    'Warm up, drink water, and sing it '
+                                    'the way you did in your demo.',
                                     style: NaariTypography.body(size: 14),
                                   ),
                                   const Spacer(),

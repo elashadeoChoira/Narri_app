@@ -160,7 +160,8 @@ class LyricsTeleprompterPanel extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'No words yet. Sing what you have — or draft lyrics and they scroll here while you record.',
+                          'No words yet. Sing what you have — or draft '
+                          'lyrics and they scroll here while you record.',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: NaariTypography.body(

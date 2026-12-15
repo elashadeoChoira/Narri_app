@@ -102,7 +102,11 @@ class _ProducerChatPageState extends State<ProducerChatPage> {
                         stage: projState.stage,
                       );
                       final demoMeta =
-                          '${projState.scaleName} · ${projState.bpm} BPM · 2:48 · ${projState.selectedModel.name}';
+                          '${projState.scaleName} · ${projState.bpm} BPM · '
+                          '2:48 · ${projState.selectedModel.name}';
+                      const engineerLabel =
+                          '${NaariSeedData.engineerName} · '
+                          '${NaariSeedData.engineerRole}';
 
                       return Column(
                         children: [
@@ -152,7 +156,7 @@ class _ProducerChatPageState extends State<ProducerChatPage> {
                                               ),
                                               SizedBox(width: 8),
                                               NaariEyebrow(
-                                                '${NaariSeedData.engineerName} · ${NaariSeedData.engineerRole}',
+                                                engineerLabel,
                                                 size: 10,
                                                 color: NaariColors.ink3,
                                               ),

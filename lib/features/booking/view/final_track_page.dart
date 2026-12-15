@@ -101,7 +101,11 @@ class FinalTrackPage extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 14),
                                   Text(
-                                    '${authState.firstName}, an A&R at Universal Music India has picked "${projState.title}" for the next listening round. Her voice, to the world — this is where it starts.',
+                                    '${authState.firstName}, an A&R at '
+                                    'Universal Music India has picked '
+                                    '"${projState.title}" for the next '
+                                    'listening round. Her voice, to the '
+                                    'world — this is where it starts.',
                                     style: NaariTypography.body(
                                       size: 16,
                                       color: NaariColors.creamText,
@@ -143,7 +147,8 @@ class FinalTrackPage extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 10),
                                   Text(
-                                    '℗ 2026 Universal Music India · ISRC pending',
+                                    '℗ 2026 Universal Music India · '
+                                    'ISRC pending',
                                     style: NaariTypography.mono(),
                                   ),
                                   if (canSubmit) ...[
@@ -168,7 +173,9 @@ class FinalTrackPage extends StatelessWidget {
                                           ),
                                           const SizedBox(height: 10),
                                           Text(
-                                            'Your track goes to the Universal Music India A&R team with your name, city and demo.',
+                                            'Your track goes to the Universal '
+                                            'Music India A&R team with your '
+                                            'name, city and demo.',
                                             style: NaariTypography.body(
                                               size: 14,
                                             ),
@@ -202,7 +209,10 @@ class FinalTrackPage extends StatelessWidget {
                                                 ),
                                           ),
                                           const TextSpan(
-                                            text: ' — my track can be reviewed by Universal Music India A&R.',
+                                            text:
+                                                ' — my track can be '
+                                                'reviewed by Universal '
+                                                'Music India A&R.',
                                           ),
                                         ],
                                       ),

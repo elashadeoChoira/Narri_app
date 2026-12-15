@@ -177,7 +177,8 @@ class BuildDemoPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '${state.selectedModel.name} · ${state.scaleName} · ${state.bpm} BPM · $sourceLabel',
+                    '${state.selectedModel.name} · ${state.scaleName} · '
+                    '${state.bpm} BPM · $sourceLabel',
                     style: NaariTypography.mono(
                       color: NaariColors.mutedOnDark1,
                     ),

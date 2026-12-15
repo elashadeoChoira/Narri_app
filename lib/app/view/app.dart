@@ -199,7 +199,8 @@ class _NaariShell extends StatelessWidget {
         keyId: 'cur',
         title: projState.title,
         subtitle:
-            'v${projState.totalVersionCount} · ${projState.scaleName} · ${projState.bpm} BPM',
+            'v${projState.totalVersionCount} · ${projState.scaleName} · '
+            '${projState.bpm} BPM',
         artBg: NaariColors.crimson,
         durationSec: 168,
       ),

@@ -89,7 +89,8 @@ class AiModelBottomSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${state.scaleName} · ${state.bpm} BPM · your voice is never changed',
+                  '${state.scaleName} · ${state.bpm} BPM · '
+                  'your voice is never changed',
                   style: NaariTypography.body(size: 14),
                 ),
                 const SizedBox(height: 10),

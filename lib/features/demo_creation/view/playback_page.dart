@@ -36,7 +36,8 @@ class PlaybackPage extends StatelessWidget {
                   ? 'ai demo v${projState.demoVersion}'
                   : 'your first demo';
               final meta =
-                  '${projState.scaleName} · ${projState.bpm} BPM · 2:48 · ${projState.selectedModel.name}';
+                  '${projState.scaleName} · ${projState.bpm} BPM · '
+                  '2:48 · ${projState.selectedModel.name}';
               final compactHeader = MediaQuery.sizeOf(context).width < 480;
 
               return Column(

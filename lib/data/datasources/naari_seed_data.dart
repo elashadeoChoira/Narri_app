@@ -147,7 +147,10 @@ abstract final class NaariSeedData {
       index: 0,
       eyebrow: 'Step one',
       title: 'Sing. Just ]',
-      body: 'Record a full song — up to 4 minutes — in the app, or upload a voice note. No music, no studio; your phone mic is enough.',
+      body:
+          'Record a full song — up to 4 minutes — in the app, or '
+          'upload a voice note. No music, no studio; your phone mic '
+          'is enough.',
       bgColor: NaariColors.blue,
       eyebrowColor: NaariColors.blue,
     ),
@@ -155,7 +158,10 @@ abstract final class NaariSeedData {
       index: 1,
       eyebrow: 'Step two',
       title: 'We build the song around you.',
-      body: 'AI lays down the music under your voice. Then a real producer refines it with you, and you record the final take at a Choira studio near you.',
+      body:
+          'AI lays down the music under your voice. Then a real '
+          'producer refines it with you, and you record the final take '
+          'at a Choira studio near you.',
       bgColor: NaariColors.ink1,
       eyebrowColor: NaariColors.crimson,
     ),
@@ -163,7 +169,9 @@ abstract final class NaariSeedData {
       index: 2,
       eyebrow: 'Step three',
       title: 'Her voice to the world.',
-      body: 'Your finished track goes to Universal Music India A&R. You see every step, and the moment you are shortlisted.',
+      body:
+          'Your finished track goes to Universal Music India A&R. '
+          'You see every step, and the moment you are shortlisted.',
       bgColor: NaariColors.crimson,
       eyebrowColor: NaariColors.crimson,
     ),
@@ -216,7 +224,9 @@ abstract final class NaariSeedData {
       city: 'Bengaluru · 9 yrs',
       avatarBg: NaariColors.ink3,
       matchLabel: 'Good match',
-      credits: 'Songwriter-producer, 20+ singles\nPop, R&B, lo-fi · lyric co-writing',
+      credits:
+          'Songwriter-producer, 20+ singles\n'
+          'Pop, R&B, lo-fi · lyric co-writing',
       langs: ['Kannada', 'Hindi', 'English'],
     ),
   ];
@@ -225,14 +235,18 @@ abstract final class NaariSeedData {
     AiModelOption(
       id: 'oasis',
       name: 'Oasis 3',
-      hint: 'Builds a full band around your melody and follows your phrasing closely.',
+      hint:
+          'Builds a full band around your melody and follows your '
+          'phrasing closely.',
       bestFor: 'film-style songs, strings, warm acoustic',
       isRecommended: true,
     ),
     AiModelOption(
       id: 'eleven',
       name: 'ElevenLabs',
-      hint: 'Voice-first. Cleans up room noise and stacks natural harmonies from your own voice.',
+      hint:
+          'Voice-first. Cleans up room noise and stacks natural '
+          'harmonies from your own voice.',
       bestFor: 'vocal clarity, harmonies, doubling',
     ),
     AiModelOption(
@@ -245,7 +259,9 @@ abstract final class NaariSeedData {
     AiModelOption(
       id: 'tuney',
       name: 'Tuney',
-      hint: 'Every section stays editable — move the chorus, shorten a verse, change the ending.',
+      hint:
+          'Every section stays editable — move the chorus, shorten '
+          'a verse, change the ending.',
       bestFor: 'restructuring, alternate versions',
     ),
     AiModelOption(
@@ -575,7 +591,9 @@ abstract final class NaariSeedData {
     ScriptStep(
       sender: ChatSender.producer,
       type: ChatMessageType.text,
-      text: 'Got it, {n}. Your voice sits so naturally in {s} — I love how you hold the long notes.',
+      text:
+          'Got it, {n}. Your voice sits so naturally in {s} — '
+          'I love how you hold the long notes.',
       delayMs: 2200,
       dayOffset: 0,
     ),
@@ -684,7 +702,9 @@ abstract final class NaariSeedData {
     ScriptStep(
       sender: ChatSender.producer,
       type: ChatMessageType.text,
-      text: "Locked. Now the real take — book a studio near you and I'll join the session remotely.",
+      text:
+          'Locked. Now the real take — book a studio near you '
+          "and I'll join the session remotely.",
       delayMs: 2200,
       unlocksStudio: true,
     ),
@@ -715,14 +735,18 @@ abstract final class NaariSeedData {
     ScriptStep(
       sender: ChatSender.producer,
       type: ChatMessageType.text,
-      text: "Same here. Mixing is not my desk — I'm adding Dev, our mix and master engineer.",
+      text:
+          "Same here. Mixing is not my desk — I'm adding Dev, our "
+          'mix and master engineer.',
       delayMs: 2400,
       dayOffset: baseDay,
     ),
     ScriptStep(
       sender: ChatSender.engineer,
       type: ChatMessageType.text,
-      text: "Hi {n}, Dev here. I'll mix take 3 and send it in two days. Tell me what you want your voice to feel like.",
+      text:
+          "Hi {n}, Dev here. I'll mix take 3 and send it in two days. "
+          'Tell me what you want your voice to feel like.',
       delayMs: 2600,
       dayOffset: baseDay + 1,
     ),
@@ -745,7 +769,9 @@ abstract final class NaariSeedData {
     ScriptStep(
       sender: ChatSender.engineer,
       type: ChatMessageType.text,
-      text: 'Your voice is forward, low end cleaned. Any notes before I master it?',
+      text:
+          'Your voice is forward, low end cleaned. Any notes '
+          'before I master it?',
       delayMs: 2200,
       dayOffset: baseDay + 3,
       feedbackKind: FeedbackKind.mix,

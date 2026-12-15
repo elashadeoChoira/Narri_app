@@ -37,7 +37,8 @@ class ProjectsListPage extends StatelessWidget {
                 id: 'p1',
                 title: projectState.title,
                 meta:
-                    '${projectState.scaleName} · ${projectState.bpm} BPM · 2:48',
+                    '${projectState.scaleName} · ${projectState.bpm} BPM · '
+                    '2:48',
                 stage: bookingState.shortlisted ? 7 : projectState.stage,
                 artBg: NaariColors.crimson,
                 versions: projectState.totalVersionCount,

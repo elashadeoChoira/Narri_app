@@ -40,7 +40,8 @@ class ArReviewingCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            "Usually two to four weeks. You'll get a notification here the moment it's shortlisted.",
+            "Usually two to four weeks. You'll get a notification here "
+            "the moment it's shortlisted.",
             style: NaariTypography.body(size: 14, color: NaariColors.creamText),
           ),
           const SizedBox(height: 12),
@@ -73,7 +74,9 @@ class ArWhatHappensNextCard extends StatelessWidget {
           Text('What happens next', style: NaariTypography.cardTitle()),
           const SizedBox(height: 10),
           Text(
-            'The A&R team will call you this week. Your producer and your studio are already looped in. Nothing else to do — you did the hard part.',
+            'The A&R team will call you this week. Your producer and '
+            'your studio are already looped in. Nothing else to do — '
+            'you did the hard part.',
             style: NaariTypography.body(size: 14),
           ),
         ],

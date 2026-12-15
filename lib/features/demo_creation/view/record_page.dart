@@ -45,7 +45,9 @@ class RecordPage extends StatelessWidget {
                 RecordingStatus.idle =>
                   'Tap the red button. A hook or the whole song — up to 4:00.',
                 RecordingStatus.recording =>
-                  'Recording take 1 · ${(240 - recState.recSec).clamp(0, 240)}s left · tap to stop',
+                  'Recording take 1 · '
+                      '${(240 - recState.recSec).clamp(0, 240)}s left · '
+                      'tap to stop',
                 RecordingStatus.done => 'Take 1 saved. Finding your scale…',
               };
 
