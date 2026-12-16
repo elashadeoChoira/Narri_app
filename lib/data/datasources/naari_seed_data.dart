@@ -146,7 +146,7 @@ abstract final class NaariSeedData {
     IntroSlideModel(
       index: 0,
       eyebrow: 'Step one',
-      title: 'Sing. Just ]',
+      title: 'Sing. Just ',
       body:
           'Record a full song — up to 4 minutes — in the app, or '
           'upload a voice note. No music, no studio; your phone mic '

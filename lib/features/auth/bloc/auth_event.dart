@@ -36,11 +36,13 @@ final class AuthNameChanged extends AuthEvent {
 }
 
 final class AuthCityChanged extends AuthEvent {
-  const new(this.city);
+  const new(this.city, {this.latitude, this.longitude});
   final String city;
+  final double? latitude;
+  final double? longitude;
 
   @override
-  List<Object?> get props => [city];
+  List<Object?> get props => [city, latitude, longitude];
 }
 
 final class AuthOtpChanged extends AuthEvent {

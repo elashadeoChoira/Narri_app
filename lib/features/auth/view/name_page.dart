@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_new_app/app/routes/app_routes.dart';
 import 'package:my_new_app/core/theme/naari_typography.dart';
+import 'package:my_new_app/core/widgets/elements/city_search_dropdown.dart';
 import 'package:my_new_app/core/widgets/elements/naari_button.dart';
 import 'package:my_new_app/core/widgets/elements/naari_text_field.dart';
 import 'package:my_new_app/core/widgets/shell/naari_page_scaffold.dart';
@@ -48,13 +49,19 @@ class NamePage extends StatelessWidget {
                     context.read<AuthBloc>().add(AuthNameChanged(v)),
               ),
               const SizedBox(height: 18),
-              NaariTextField(
+              CitySearchDropdown(
                 label: 'Your city',
                 hintText: 'e.g. Indore',
                 value: state.city,
-                fontSize: 17,
                 onChanged: (v) =>
                     context.read<AuthBloc>().add(AuthCityChanged(v)),
+                onSelected: (city) => context.read<AuthBloc>().add(
+                  AuthCityChanged(
+                    city.cityName,
+                    latitude: city.latitude,
+                    longitude: city.longitude,
+                  ),
+                ),
               ),
               const SizedBox(height: 18),
               NaariTextField(

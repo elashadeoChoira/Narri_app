@@ -46,7 +46,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   void _onCityChanged(AuthCityChanged event, Emitter<AuthState> emit) {
-    emit(state.copyWith(city: event.city));
+    emit(
+      state.copyWith(
+        city: event.city,
+        cityLatitude: event.latitude,
+        cityLongitude: event.longitude,
+        clearCityCoordinates: event.latitude == null || event.longitude == null,
+      ),
+    );
   }
 
   void _onOtpChanged(AuthOtpChanged event, Emitter<AuthState> emit) {

@@ -1,18 +1,122 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:my_new_app/core/theme/naari_colors.dart';
+import 'package:video_player/video_player.dart';
 
-/// Custom vector line-art illustrations matching the SVG drawings in the
-/// naari HTML design handoff.
-class NaariIntroIllustration extends StatelessWidget {
-  const new({required this.slideIndex, super.key});
+/// Plays the slide animation when requested, with line art as a fallback.
+class NaariIntroIllustration extends StatefulWidget {
+  const new({required this.slideIndex, this.playVideo = false, super.key});
 
   final int slideIndex;
+  final bool playVideo;
+
+  @override
+  State<NaariIntroIllustration> createState() => _NaariIntroIllustrationState();
+}
+
+class _NaariIntroIllustrationState extends State<NaariIntroIllustration> {
+  static const _videoAssets = <int, String>{
+    0: 'assets/images/wireless_line_draw_4x.mp4',
+    1: 'assets/images/audio_controls_4x.mp4',
+    2: 'assets/images/global_voice_4x.mp4',
+  };
+
+  VideoPlayerController? _controller;
+  Future<void>? _initialization;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.playVideo) _startVideo();
+  }
+
+  @override
+  void didUpdateWidget(covariant NaariIntroIllustration oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.slideIndex != widget.slideIndex ||
+        oldWidget.playVideo != widget.playVideo) {
+      _releaseController();
+      if (widget.playVideo) _startVideo();
+    }
+  }
+
+  void _startVideo() {
+    final asset = _videoAssets[widget.slideIndex];
+    if (asset == null) {
+      throw ArgumentError.value(widget.slideIndex, 'slideIndex');
+    }
+
+    final controller = VideoPlayerController.asset(asset);
+    _controller = controller;
+    _initialization = _initializeController(controller);
+  }
+
+  Future<void> _initializeController(VideoPlayerController controller) async {
+    await controller.initialize();
+    if (!mounted || !identical(_controller, controller)) return;
+    await controller.setLooping(true);
+    await controller.setVolume(0);
+    await controller.play();
+  }
+
+  void _releaseController() {
+    final controller = _controller;
+    _controller = null;
+    _initialization = null;
+    if (controller != null) unawaited(controller.dispose());
+  }
+
+  @override
+  void dispose() {
+    _releaseController();
+    super.dispose();
+  }
+
+  Widget _buildStaticIllustration() {
+    return CustomPaint(
+      painter: _IntroSlidePainter(widget.slideIndex),
+      size: Size.infinite,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: _IntroSlidePainter(slideIndex),
-      size: Size.infinite,
+    final controller = _controller;
+    final initialization = _initialization;
+    if (controller == null || initialization == null) {
+      return _buildStaticIllustration();
+    }
+
+    return FutureBuilder<void>(
+      future: initialization,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Stack(
+            children: [
+              Positioned.fill(child: _buildStaticIllustration()),
+              const Align(
+                alignment: Alignment.bottomCenter,
+                child: Text(
+                  'Animation unavailable',
+                  style: TextStyle(color: NaariColors.creamText),
+                ),
+              ),
+            ],
+          );
+        }
+        if (snapshot.connectionState != ConnectionState.done ||
+            !controller.value.isInitialized) {
+          return _buildStaticIllustration();
+        }
+
+        return Center(
+          child: AspectRatio(
+            aspectRatio: controller.value.aspectRatio,
+            child: VideoPlayer(controller),
+          ),
+        );
+      },
     );
   }
 }

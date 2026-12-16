@@ -6,6 +6,30 @@ import 'package:my_new_app/features/auth/bloc/auth_bloc.dart';
 import 'package:my_new_app/features/auth/view/name_page.dart';
 
 void main() {
+  testWidgets('stores selected sample city coordinates in auth state', (
+    tester,
+  ) async {
+    final authBloc = AuthBloc(repository: const AuthRepository());
+    addTearDown(authBloc.close);
+
+    await tester.pumpWidget(
+      BlocProvider.value(
+        value: authBloc,
+        child: const MaterialApp(home: NamePage()),
+      ),
+    );
+
+    final cityField = find.byType(TextField).at(1);
+    await tester.enterText(cityField, 'mum');
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.tap(find.text('Mumbai'));
+    await tester.pumpAndSettle();
+
+    expect(authBloc.state.city, 'Mumbai');
+    expect(authBloc.state.cityLatitude, 19.0760);
+    expect(authBloc.state.cityLongitude, 72.8777);
+  });
+
   testWidgets('keeps the name field focused when the keyboard opens', (
     tester,
   ) async {

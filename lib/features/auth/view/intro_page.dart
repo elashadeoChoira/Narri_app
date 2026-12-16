@@ -17,8 +17,15 @@ import 'package:my_new_app/features/auth/bloc/auth_bloc.dart';
 import 'package:my_new_app/features/auth/bloc/auth_event.dart';
 import 'package:my_new_app/features/auth/bloc/auth_state.dart';
 
-class IntroPage extends StatelessWidget {
+class IntroPage extends StatefulWidget {
   const new({super.key});
+
+  @override
+  State<IntroPage> createState() => _IntroPageState();
+}
+
+class _IntroPageState extends State<IntroPage> {
+  int? _videoSlideIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +87,7 @@ class IntroPage extends StatelessWidget {
                             ),
                             child: NaariIntroIllustration(
                               slideIndex: slide.index,
+                              playVideo: _videoSlideIndex == slide.index,
                             ),
                           ),
                           const SizedBox(height: 20),
@@ -131,8 +139,10 @@ class IntroPage extends StatelessWidget {
                         if (isLast) {
                           unawaited(Get.offNamed<void>(AppRoutes.welcome));
                         } else {
+                          final nextSlideIndex = state.introIndex + 1;
+                          setState(() => _videoSlideIndex = nextSlideIndex);
                           context.read<AuthBloc>().add(
-                            AuthIntroIndexChanged(state.introIndex + 1),
+                            AuthIntroIndexChanged(nextSlideIndex),
                           );
                         }
                       },

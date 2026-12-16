@@ -8,6 +8,8 @@ class AuthState extends Equatable {
     this.agreeSignup = false,
     this.name = '',
     this.city = '',
+    this.cityLatitude,
+    this.cityLongitude,
     this.phone = NaariSeedData.demoPhone,
     this.otp = '',
     this.otpError = false,
@@ -20,6 +22,8 @@ class AuthState extends Equatable {
   final bool agreeSignup;
   final String name;
   final String city;
+  final double? cityLatitude;
+  final double? cityLongitude;
   final String phone;
   final String otp;
   final bool otpError;
@@ -50,6 +54,9 @@ class AuthState extends Equatable {
     bool? agreeSignup,
     String? name,
     String? city,
+    double? cityLatitude,
+    double? cityLongitude,
+    bool clearCityCoordinates = false,
     String? phone,
     String? otp,
     bool? otpError,
@@ -63,6 +70,12 @@ class AuthState extends Equatable {
       agreeSignup: agreeSignup ?? this.agreeSignup,
       name: name ?? this.name,
       city: city ?? this.city,
+      cityLatitude: clearCityCoordinates
+          ? null
+          : (cityLatitude ?? this.cityLatitude),
+      cityLongitude: clearCityCoordinates
+          ? null
+          : (cityLongitude ?? this.cityLongitude),
       phone: phone ?? this.phone,
       otp: otp ?? this.otp,
       otpError: otpError ?? this.otpError,
@@ -80,6 +93,8 @@ class AuthState extends Equatable {
     agreeSignup,
     name,
     city,
+    cityLatitude,
+    cityLongitude,
     phone,
     otp,
     otpError,
