@@ -29,6 +29,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo of the Aadhaar front so the app can read its printed gender field on this device.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose an Aadhaar front image so the app can read its printed gender field on this device.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

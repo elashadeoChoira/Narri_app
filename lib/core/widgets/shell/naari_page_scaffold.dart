@@ -7,6 +7,7 @@ class NaariPageScaffold extends StatelessWidget {
     required this.child,
     this.backgroundColor = NaariColors.cream,
     this.padding,
+    this.drawer,
     this.safeTop = true,
     this.safeBottom = true,
     this.resizeToAvoidBottomInset = false,
@@ -17,6 +18,7 @@ class NaariPageScaffold extends StatelessWidget {
   final Widget child;
   final Color backgroundColor;
   final EdgeInsetsGeometry? padding;
+  final Widget? drawer;
   final bool safeTop;
   final bool safeBottom;
   final bool resizeToAvoidBottomInset;
@@ -32,6 +34,7 @@ class NaariPageScaffold extends StatelessWidget {
     };
     return Scaffold(
       backgroundColor: backgroundColor,
+      drawer: drawer,
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       body: SafeArea(
         top: safeTop,

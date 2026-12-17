@@ -67,9 +67,11 @@ class NamePage extends StatelessWidget {
               NaariTextField(
                 label: 'Phone number',
                 value: state.phone,
-                readOnly: true,
                 isMono: true,
                 fontSize: 17,
+                keyboardType: TextInputType.phone,
+                onChanged: (v) =>
+                    context.read<AuthBloc>().add(AuthPhoneChanged(v)),
                 helperText: "We'll send a 6-digit code to this number.",
               ),
               const Spacer(),

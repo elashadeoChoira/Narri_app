@@ -9,6 +9,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthIntroIndexChanged>(_onIntroIndexChanged);
     on<AuthAgreeSignupToggled>(_onAgreeSignupToggled);
     on<AuthNameChanged>(_onNameChanged);
+    on<AuthPhoneChanged>(_onPhoneChanged);
     on<AuthCityChanged>(_onCityChanged);
     on<AuthOtpChanged>(_onOtpChanged);
     on<AuthOtpResent>(_onOtpResent);
@@ -43,6 +44,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   void _onNameChanged(AuthNameChanged event, Emitter<AuthState> emit) {
     emit(state.copyWith(name: event.name));
+  }
+
+  void _onPhoneChanged(AuthPhoneChanged event, Emitter<AuthState> emit) {
+    emit(state.copyWith(phone: event.phone));
   }
 
   void _onCityChanged(AuthCityChanged event, Emitter<AuthState> emit) {

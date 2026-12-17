@@ -42,7 +42,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('loads the next slide video only after tapping Next', (
+  testWidgets('plays the first slide video and supports swiping back', (
     tester,
   ) async {
     final authBloc = AuthBloc(repository: const AuthRepository());
@@ -61,7 +61,7 @@ void main() {
     final firstSlide = tester
         .widgetList<NaariIntroIllustration>(find.byType(NaariIntroIllustration))
         .single;
-    expect(firstSlide.playVideo, isFalse);
+    expect(firstSlide.playVideo, isTrue);
 
     await tester.tap(find.text('Next'));
     await tester.pump();
@@ -71,6 +71,15 @@ void main() {
         .widgetList<NaariIntroIllustration>(find.byType(NaariIntroIllustration))
         .singleWhere((illustration) => illustration.slideIndex == 1);
     expect(nextSlide.playVideo, isTrue);
+
+    await tester.drag(find.byType(SingleChildScrollView), const Offset(160, 0));
+    await tester.pumpAndSettle();
+
+    expect(authBloc.state.introIndex, 0);
+    final returnedSlide = tester
+        .widgetList<NaariIntroIllustration>(find.byType(NaariIntroIllustration))
+        .singleWhere((illustration) => illustration.slideIndex == 0);
+    expect(returnedSlide.playVideo, isTrue);
   });
 
   testWidgets('keeps intro content scrollable at large text sizes', (

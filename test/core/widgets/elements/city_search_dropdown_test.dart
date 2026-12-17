@@ -35,7 +35,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'mum');
     await tester.pump(const Duration(milliseconds: 350));
 
-    expect(find.text('Offline demo · sample cities'), findsOneWidget);
+    expect(find.text(''), findsOneWidget);
     expect(find.text('Mumbai'), findsOneWidget);
     expect(find.text('Delhi'), findsNothing);
 
@@ -45,7 +45,7 @@ void main() {
     expect(selection?.cityName, 'Mumbai');
     expect(selection?.latitude, 19.0760);
     expect(selection?.longitude, 72.8777);
-    expect(find.text('Offline demo · sample cities'), findsNothing);
+    expect(find.text(''), findsNothing);
   });
 
   testWidgets('includes Indore with representative sample coordinates', (
@@ -80,7 +80,7 @@ void main() {
       tester.widget<TextField>(find.byType(TextField)).controller!.text,
       '',
     );
-    expect(find.text('Offline demo · sample cities'), findsNothing);
+    expect(find.text(''), findsNothing);
   });
 
   testWidgets('dismisses suggestions when tapping outside', (tester) async {
@@ -93,6 +93,6 @@ void main() {
     await tester.tapAt(const Offset(790, 550));
     await tester.pumpAndSettle();
 
-    expect(find.text('Offline demo · sample cities'), findsNothing);
+    expect(find.text(''), findsNothing);
   });
 }

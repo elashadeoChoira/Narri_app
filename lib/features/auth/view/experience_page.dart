@@ -60,7 +60,7 @@ class ExperiencePage extends StatelessWidget {
                 disabled: state.experienceLevel == null,
                 trailingIcon: LucideIcons.chevronRight,
                 onPressed: () =>
-                    unawaited(Get.offAllNamed<void>(AppRoutes.home)),
+                    unawaited(Get.offAllNamed<void>(AppRoutes.aadhaarGender)),
               ),
             ],
           );

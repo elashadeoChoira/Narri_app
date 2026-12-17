@@ -25,7 +25,24 @@ class IntroPage extends StatefulWidget {
 }
 
 class _IntroPageState extends State<IntroPage> {
-  int? _videoSlideIndex;
+  int _videoSlideIndex = 0;
+  int _horizontalDragDistance = 0;
+  int _slideDirection = 1;
+
+  void _changeSlide(
+    BuildContext context, {
+    required int index,
+    required int currentIndex,
+    required int slideCount,
+  }) {
+    if (index < 0 || index >= slideCount) return;
+
+    setState(() {
+      _slideDirection = index > currentIndex ? 1 : -1;
+      _videoSlideIndex = index;
+    });
+    context.read<AuthBloc>().add(AuthIntroIndexChanged(index));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,42 +84,81 @@ class _IntroPageState extends State<IntroPage> {
                 ),
               ),
               Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-                  child: AnimatedSwitcher(
-                    duration: NaariMotion.sheet,
-                    switchInCurve: NaariMotion.ease,
-                    child: SingleChildScrollView(
-                      key: ValueKey<int>(slide.index),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            height: 296,
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(20),
-                            decoration: BoxDecoration(
-                              color: slide.bgColor,
-                              borderRadius: NaariRadii.cardRadius,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onHorizontalDragStart: (_) => _horizontalDragDistance = 0,
+                  onHorizontalDragUpdate: (details) {
+                    _horizontalDragDistance += details.delta.dx.round();
+                  },
+                  onHorizontalDragEnd: (_) {
+                    if (_horizontalDragDistance.abs() >= 40) {
+                      _changeSlide(
+                        context,
+                        index:
+                            state.introIndex +
+                            (_horizontalDragDistance < 0 ? 1 : -1),
+                        currentIndex: state.introIndex,
+                        slideCount: slides.length,
+                      );
+                    }
+                    _horizontalDragDistance = 0;
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                    child: AnimatedSwitcher(
+                      duration: NaariMotion.sheet,
+                      switchInCurve: NaariMotion.ease,
+                      transitionBuilder: (child, animation) {
+                        final isIncoming =
+                            child.key == ValueKey<int>(slide.index);
+                        final offset = isIncoming
+                            ? _slideDirection.toDouble()
+                            : -_slideDirection.toDouble();
+                        return SlideTransition(
+                          position: animation.drive(
+                            Tween<Offset>(
+                              begin: Offset(offset, 0),
+                              end: Offset.zero,
+                            ).chain(CurveTween(curve: NaariMotion.ease)),
+                          ),
+                          child: FadeTransition(
+                            opacity: animation,
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: SingleChildScrollView(
+                        key: ValueKey<int>(slide.index),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              height: 296,
+                              width: double.infinity,
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: slide.bgColor,
+                                borderRadius: NaariRadii.cardRadius,
+                              ),
+                              child: NaariIntroIllustration(
+                                slideIndex: slide.index,
+                                playVideo: _videoSlideIndex == slide.index,
+                              ),
                             ),
-                            child: NaariIntroIllustration(
-                              slideIndex: slide.index,
-                              playVideo: _videoSlideIndex == slide.index,
+                            const SizedBox(height: 20),
+                            NaariEyebrow(
+                              slide.eyebrow,
+                              color: slide.eyebrowColor,
                             ),
-                          ),
-                          const SizedBox(height: 20),
-                          NaariEyebrow(
-                            slide.eyebrow,
-                            color: slide.eyebrowColor,
-                          ),
-                          const SizedBox(height: 14),
-                          Text(slide.title, style: NaariTypography.display()),
-                          const SizedBox(height: 14),
-                          Text(
-                            slide.body,
-                            style: NaariTypography.body(size: 16),
-                          ),
-                        ],
+                            const SizedBox(height: 14),
+                            Text(slide.title, style: NaariTypography.display()),
+                            const SizedBox(height: 14),
+                            Text(
+                              slide.body,
+                              style: NaariTypography.body(size: 16),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -139,10 +195,11 @@ class _IntroPageState extends State<IntroPage> {
                         if (isLast) {
                           unawaited(Get.offNamed<void>(AppRoutes.welcome));
                         } else {
-                          final nextSlideIndex = state.introIndex + 1;
-                          setState(() => _videoSlideIndex = nextSlideIndex);
-                          context.read<AuthBloc>().add(
-                            AuthIntroIndexChanged(nextSlideIndex),
+                          _changeSlide(
+                            context,
+                            index: state.introIndex + 1,
+                            currentIndex: state.introIndex,
+                            slideCount: slides.length,
                           );
                         }
                       },

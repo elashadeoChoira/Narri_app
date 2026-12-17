@@ -215,7 +215,7 @@ class _CitySearchDropdownState extends State<CitySearchDropdown> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                           child: Text(
-                            'Offline demo · sample cities',
+                            '',
                             style: NaariTypography.eyebrow(
                               size: 10,
                               color: theme.colorScheme.primary,

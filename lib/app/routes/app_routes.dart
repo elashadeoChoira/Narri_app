@@ -7,7 +7,9 @@ abstract final class AppRoutes {
   static const String name = '/name';
   static const String otp = '/otp';
   static const String experience = '/experience';
+  static const String aadhaarGender = '/aadhaar-gender';
   static const String home = '/home';
+  static const String profile = '/profile';
   static const String projects = '/projects';
   static const String project = '/project';
   static const String addDemo = '/add-demo';
@@ -38,7 +40,6 @@ abstract final class AppRoutes {
   /// Routes where the persistent audio player bar is visible
   /// (when no session is docked).
   static const Set<String> playerBarRoutes = {
-    home,
     projects,
     project,
     producers,

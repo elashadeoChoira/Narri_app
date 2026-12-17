@@ -6,6 +6,30 @@ import 'package:my_new_app/features/auth/bloc/auth_bloc.dart';
 import 'package:my_new_app/features/auth/view/name_page.dart';
 
 void main() {
+  testWidgets('allows editing the phone number', (tester) async {
+    final authBloc = AuthBloc(repository: const AuthRepository());
+    addTearDown(authBloc.close);
+
+    await tester.pumpWidget(
+      BlocProvider.value(
+        value: authBloc,
+        child: const MaterialApp(home: NamePage()),
+      ),
+    );
+
+    final phoneField = find.byType(TextField).last;
+    expect(tester.widget<TextField>(phoneField).readOnly, isFalse);
+    expect(
+      tester.widget<TextField>(phoneField).keyboardType,
+      TextInputType.phone,
+    );
+
+    await tester.enterText(phoneField, '+91 98765 43210');
+    await tester.pump();
+
+    expect(authBloc.state.phone, '+91 98765 43210');
+  });
+
   testWidgets('stores selected sample city coordinates in auth state', (
     tester,
   ) async {

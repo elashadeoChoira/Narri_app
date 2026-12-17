@@ -13,6 +13,7 @@ class NaariTextField extends StatefulWidget {
     this.onSubmitted,
     this.readOnly = false,
     this.isMono = false,
+    this.keyboardType,
     this.height = 56,
     this.fontSize = 16,
     this.fontWeight,
@@ -28,6 +29,7 @@ class NaariTextField extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
   final bool readOnly;
   final bool isMono;
+  final TextInputType? keyboardType;
   final double height;
   final double fontSize;
   final FontWeight? fontWeight;
@@ -125,6 +127,7 @@ class _NaariTextFieldState extends State<NaariTextField> {
             focusNode: _focusNode,
             readOnly: widget.readOnly,
             autofocus: widget.autofocus,
+            keyboardType: widget.keyboardType,
             onChanged: widget.onChanged,
             onSubmitted: widget.onSubmitted,
             style: textStyle,

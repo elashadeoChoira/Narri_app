@@ -35,6 +35,14 @@ final class AuthNameChanged extends AuthEvent {
   List<Object?> get props => [name];
 }
 
+final class AuthPhoneChanged extends AuthEvent {
+  const new(this.phone);
+  final String phone;
+
+  @override
+  List<Object?> get props => [phone];
+}
+
 final class AuthCityChanged extends AuthEvent {
   const new(this.city, {this.latitude, this.longitude});
   final String city;

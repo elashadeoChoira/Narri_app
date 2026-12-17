@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:my_new_app/app/routes/app_routes.dart';
 import 'package:my_new_app/core/theme/naari_theme.dart';
+import 'package:my_new_app/features/auth/view/aadhaar_gender_page.dart';
 import 'package:my_new_app/features/auth/view/experience_page.dart';
 import 'package:my_new_app/features/auth/view/intro_page.dart';
 import 'package:my_new_app/features/auth/view/language_page.dart';
@@ -20,6 +21,7 @@ import 'package:my_new_app/features/demo_creation/view/playback_page.dart';
 import 'package:my_new_app/features/demo_creation/view/record_page.dart';
 import 'package:my_new_app/features/demo_creation/view/scale_page.dart';
 import 'package:my_new_app/features/home/view/home_page.dart';
+import 'package:my_new_app/features/home/view/profile_page.dart';
 import 'package:my_new_app/features/producer_chat/view/producer_chat_page.dart';
 import 'package:my_new_app/features/producer_chat/view/producers_page.dart';
 import 'package:my_new_app/features/projects/view/project_journey_page.dart';
@@ -71,9 +73,21 @@ abstract final class AppPages {
       transitionDuration: NaariMotion.sheet,
     ),
     GetPage<void>(
+      name: AppRoutes.aadhaarGender,
+      page: AadhaarGenderPage.new,
+      transition: Transition.rightToLeft,
+      transitionDuration: NaariMotion.sheet,
+    ),
+    GetPage<void>(
       name: AppRoutes.home,
       page: HomePage.new,
       transition: Transition.fadeIn,
+      transitionDuration: NaariMotion.sheet,
+    ),
+    GetPage<void>(
+      name: AppRoutes.profile,
+      page: ProfilePage.new,
+      transition: Transition.rightToLeft,
       transitionDuration: NaariMotion.sheet,
     ),
     GetPage<void>(
